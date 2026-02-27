@@ -43,6 +43,7 @@ P.S. You can delete this when you're done too. It's your config now :)
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 vim.cmd("set tabstop=4")
+vim.cmd("set shiftwidth=4")
 
 -- Install package manager
 --    https://github.com/folke/lazy.nvim
@@ -66,6 +67,13 @@ vim.opt.rtp:prepend(lazypath)
 --  You can also configure plugins after the setup call,
 --    as they will be available in your neovim runtime.
 require('lazy').setup({
+  {
+    "L3MON4D3/LuaSnip",
+    -- follow latest release.
+    version = "v2.*", -- Replace <CurrentMajor> by the latest released major (first number of latest release)
+    -- install jsregexp (optional!).
+    build = "make install_jsregexp"
+  },
   -- NOTE: First, some plugins that don't require any configuration
 
   -- Git related plugins
@@ -129,9 +137,10 @@ require('lazy').setup({
         changedelete = { text = '~' },
       },
       on_attach = function(bufnr)
-        vim.keymap.set('n', '<leader>gp', require('gitsigns').prev_hunk,
+        vim.keymap.set('n', '<leader>gp', function() require('gitsigns').nav_hunk('prev') end,
           { buffer = bufnr, desc = '[G]o to [P]revious Hunk' })
-        vim.keymap.set('n', '<leader>gn', require('gitsigns').next_hunk, { buffer = bufnr, desc = '[G]o to [N]ext Hunk' })
+        vim.keymap.set('n', '<leader>gn', function() require('gitsigns').nav_hunk('next') end,
+          { buffer = bufnr, desc = '[G]o to [N]ext Hunk' })
         vim.keymap.set('n', '<leader>ph', require('gitsigns').preview_hunk, { buffer = bufnr, desc = '[P]review [H]unk' })
       end,
     },
@@ -545,7 +554,7 @@ luasnip.config.setup {}
 ---@param ctx cmp.Context
 ---@return boolean
 local function filter_lsp_suggestions(entry, ctx)
-  if string.match((entry:get_completion_item().labelDetails or { detail = "" }).detail or "", "OwoColorize") then return false end
+  if string.match((entry.completion_item().labelDetails or { detail = "" }).detail or "", "OwoColorize") then return false end
   return true
 end
 

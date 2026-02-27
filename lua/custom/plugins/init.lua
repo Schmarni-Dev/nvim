@@ -9,4 +9,10 @@ vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
     vim.bo.filetype = "wgsl"
   end,
 })
+vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
+  pattern = "*.gluon",
+  callback = function()
+    vim.bo.filetype = "gluon_binder"
+  end,
+})
 return {}
