@@ -69,7 +69,7 @@ local function setup()
 		-- if JAVA_DAP_ACTIVE then
 		-- jdtls.setup_dap({ hotcodereplace = "auto", config_overrides = {} })
 		-- jdtls.dap.setup_dap_main_class_configs()
-		GLOBAL_ON_ATTACH(client,bufnr)
+		-- GLOBAL_ON_ATTACH(client,bufnr)
 		-- end
 	end
 
